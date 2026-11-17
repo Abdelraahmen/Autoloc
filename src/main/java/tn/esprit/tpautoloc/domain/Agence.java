@@ -3,12 +3,10 @@ package tn.esprit.tpautoloc.domain;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
-
-import java.util.ArrayList;
-import java.util.List;
-
+import java.util.*;
 
 @Entity
+@Table(name = "agence")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -24,11 +22,12 @@ public class Agence {
     private String adresse;
     private String telephone;
 
+
+    @OneToMany(mappedBy = "agence", cascade = CascadeType.ALL)
     @JsonIgnore
-    @OneToMany(mappedBy = "agence")
     private List<Employe> employes = new ArrayList<>();
 
-    @JsonIgnore
-    @OneToMany(mappedBy = "agence")
+
+    @OneToMany(mappedBy = "agence", cascade = CascadeType.ALL)
     private List<Vehicule> vehicules = new ArrayList<>();
 }

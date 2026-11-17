@@ -1,17 +1,13 @@
 package tn.esprit.tpautoloc.service;
 
+import tn.esprit.tpautoloc.web.dto.ContratDTO;
+
 import java.util.List;
-import tn.esprit.tpautoloc.domain.Contrat;
 
 public interface IContratService {
-
-    Contrat create(Contrat contrat);
-
-    Contrat findById(Long id);
-
-    List<Contrat> findAll();
-
-    Contrat update(Long id, Contrat contrat);
-
+    ContratDTO create(ContratDTO dto);
+    ContratDTO findById(Long id);
+    List<ContratDTO> findAll();
+    ContratDTO update(Long id, ContratDTO dto);
     void deleteById(Long id);
 }

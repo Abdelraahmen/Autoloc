@@ -3,12 +3,11 @@ package tn.esprit.tpautoloc.domain;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
-
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 @Entity
+@Table(name = "client")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -26,7 +25,8 @@ public class Client {
     private String numPermis;
     private LocalDate dateInscription;
 
+
+    @OneToMany(mappedBy = "client", cascade = CascadeType.ALL)
     @JsonIgnore
-    @OneToMany(mappedBy = "client")
     private List<Reservation> reservations = new ArrayList<>();
 }

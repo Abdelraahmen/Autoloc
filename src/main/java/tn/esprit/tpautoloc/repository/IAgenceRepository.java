@@ -5,3 +5,4 @@ import tn.esprit.tpautoloc.domain.Agence;
 
 public interface IAgenceRepository extends JpaRepository<Agence, Long> {
 }
+

@@ -1,16 +1,15 @@
 package tn.esprit.tpautoloc.web.controller;
 
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.Parameter;
-import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import java.util.List;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.tpautoloc.domain.Employe;
 import tn.esprit.tpautoloc.service.IEmployeService;
+import tn.esprit.tpautoloc.web.dto.EmployeDTO;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/employes")
@@ -20,50 +19,43 @@ public class EmployeController {
 
     private final IEmployeService employeService;
 
-    @Operation(summary = "Lister les employés")
-    @ApiResponse(responseCode = "200", description = "Liste retournée")
     @GetMapping
-    public List<Employe> findAll() {
-        return employeService.findAll();
+    public ResponseEntity<List<EmployeDTO>> findAll() {
+        return ResponseEntity.ok(employeService.findAll());
     }
 
-    @Operation(summary = "Consulter par identifiant")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Ressource trouvée"),
-            @ApiResponse(responseCode = "404", description = "Ressource introuvable") })
     @GetMapping("/{id}")
-    public Employe findById(@Parameter(description = "Identifiant") @PathVariable Long id) {
-        return employeService.findById(id);
+    public ResponseEntity<EmployeDTO> findById(@PathVariable Long id) {
+        return ResponseEntity.ok(employeService.findById(id));
     }
 
-    @Operation(summary = "Créer")
-    @ApiResponses({
-            @ApiResponse(responseCode = "201", description = "Ressource créée"),
-            @ApiResponse(responseCode = "400", description = "Données invalides") })
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public Employe create(@RequestBody Employe employe) {
-        return employeService.create(employe);
+    public ResponseEntity<EmployeDTO> create(@Valid @RequestBody EmployeDTO dto) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(employeService.create(dto));
     }
 
-    @Operation(summary = "Modifier")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Ressource modifiée"),
-            @ApiResponse(responseCode = "404", description = "Ressource introuvable"),
-            @ApiResponse(responseCode = "400", description = "Données invalides") })
     @PutMapping("/{id}")
-    public Employe update(@Parameter(description = "Identifiant") @PathVariable Long id,
-                       @RequestBody Employe employe) {
-        return employeService.update(id, employe);
+    public ResponseEntity<EmployeDTO> update(@PathVariable Long id, @Valid @RequestBody EmployeDTO dto) {
+        return ResponseEntity.ok(employeService.update(id, dto));
     }
 
-    @Operation(summary = "Supprimer")
-    @ApiResponses({
-            @ApiResponse(responseCode = "204", description = "Ressource supprimée"),
-            @ApiResponse(responseCode = "404", description = "Ressource introuvable") })
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteById(@Parameter(description = "Identifiant") @PathVariable Long id) {
+    public void deleteById(@PathVariable Long id) {
         employeService.deleteById(id);
+    }
+
+    // ---- Partie 1 : Affectation / Désaffectation ----
+
+    @PutMapping("/{employeId}/affecter/{agenceId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void affecterAAgence(@PathVariable Long employeId, @PathVariable Long agenceId) {
+        employeService.affecterEmployeAAgence(employeId, agenceId);
+    }
+
+    @PutMapping("/{employeId}/desaffecter")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void desaffecterDeAgence(@PathVariable Long employeId) {
+        employeService.desaffecterEmployeDeAgence(employeId);
     }
 }

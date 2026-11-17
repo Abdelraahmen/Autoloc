@@ -7,6 +7,7 @@ import tn.esprit.tpautoloc.domain.enums.StatutReservation;
 import java.time.LocalDate;
 
 @Entity
+@Table(name = "reservation")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -23,15 +24,17 @@ public class Reservation {
     @Enumerated(EnumType.STRING)
     private StatutReservation statut;
 
+
     @ManyToOne
     @JoinColumn(name = "client_id")
     private Client client;
+
 
     @ManyToOne
     @JoinColumn(name = "vehicule_id")
     private Vehicule vehicule;
 
-    @OneToOne
-    @JoinColumn(name = "contrat_id")
+
+    @OneToOne(mappedBy = "reservation", cascade = CascadeType.ALL)
     private Contrat contrat;
 }

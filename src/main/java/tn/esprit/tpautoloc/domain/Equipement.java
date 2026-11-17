@@ -3,11 +3,10 @@ package tn.esprit.tpautoloc.domain;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
-
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 @Entity
+@Table(name = "equipement")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -20,7 +19,8 @@ public class Equipement {
 
     private String libelle;
 
-    @JsonIgnore
+
     @ManyToMany(mappedBy = "equipements")
+    @JsonIgnore
     private List<Vehicule> vehicules = new ArrayList<>();
 }

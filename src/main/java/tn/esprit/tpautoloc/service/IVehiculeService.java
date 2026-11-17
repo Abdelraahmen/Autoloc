@@ -1,21 +1,15 @@
 package tn.esprit.tpautoloc.service;
 
+import tn.esprit.tpautoloc.web.dto.VehiculeDTO;
+
 import java.util.List;
-import tn.esprit.tpautoloc.domain.Vehicule;
 
 public interface IVehiculeService {
-
-    Vehicule create(Vehicule vehicule);
-
-    Vehicule findById(Long id);
-
-    List<Vehicule> findAll();
-
-    Vehicule update(Long id, Vehicule vehicule);
-
+    VehiculeDTO create(VehiculeDTO dto);
+    VehiculeDTO findById(Long id);
+    List<VehiculeDTO> findAll();
+    VehiculeDTO update(Long id, VehiculeDTO dto);
     void deleteById(Long id);
-
-    long count();
-
-    boolean existsById(Long id);
+    void affecterVehiculeAAgence(Long vehiculeId, Long agenceId);
+    void desaffecterVehiculeDeAgence(Long vehiculeId);
 }

@@ -1,16 +1,14 @@
 package tn.esprit.tpautoloc.domain;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 @Entity
+@Table(name = "contrat")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -22,17 +20,16 @@ public class Contrat {
     private Long idContrat;
 
     private LocalDate dateSignature;
-
-    @Column(precision = 10, scale = 2)
     private BigDecimal montantTotal;
+    private Boolean valide;
 
-    private boolean valide;
 
-    @JsonIgnore
-    @OneToOne(mappedBy = "contrat")
+    @OneToOne
+    @JoinColumn(name = "reservation_id", unique = true)
     private Reservation reservation;
 
-    @OneToMany(mappedBy = "contrat", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "contrat", cascade = CascadeType.ALL)
+
     @JsonManagedReference("contrat-paiements")
     private List<Paiement> paiements = new ArrayList<>();
 }

@@ -1,12 +1,13 @@
 package tn.esprit.tpautoloc.service.impl;
 
-import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.tpautoloc.domain.Maintenance;
 import tn.esprit.tpautoloc.exception.ResourceNotFoundException;
 import tn.esprit.tpautoloc.repository.IMaintenanceRepository;
 import tn.esprit.tpautoloc.service.IMaintenanceService;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -17,10 +18,14 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
     @Override
     public Maintenance create(Maintenance maintenance) {
         if (maintenance.getIdMaintenance() != null) {
-            throw new IllegalArgumentException(
-                    "Un nouveau maintenance ne doit pas avoir d'identifiant");
+            throw new IllegalArgumentException("Une nouvelle maintenance ne doit pas avoir d'identifiant");
         }
-        valider(maintenance);
+        if (maintenance.getDateDebut() == null || maintenance.getDateFin() == null) {
+            throw new IllegalArgumentException("Les dates de début et de fin sont obligatoires");
+        }
+        if (maintenance.getDateFin().isBefore(maintenance.getDateDebut())) {
+            throw new IllegalArgumentException("La date de fin ne peut pas être antérieure à la date de début");
+        }
         return maintenanceRepository.save(maintenance);
     }
 
@@ -37,12 +42,10 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
 
     @Override
     public Maintenance update(Long id, Maintenance maintenance) {
-        valider(maintenance);
         Maintenance existant = findById(id);
         existant.setDateDebut(maintenance.getDateDebut());
         existant.setDateFin(maintenance.getDateFin());
         existant.setDescription(maintenance.getDescription());
-        // l'identifiant et les associations ne sont pas modifiés ici (Chapitre 9)
         return maintenanceRepository.save(existant);
     }
 
@@ -52,23 +55,5 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
             throw new ResourceNotFoundException("Maintenance", id);
         }
         maintenanceRepository.deleteById(id);
-    }
-
-    @Override
-    public long count() {
-        return maintenanceRepository.count();
-    }
-
-    @Override
-    public boolean existsById(Long id) {
-        return maintenanceRepository.existsById(id);
-    }
-
-    private void valider(Maintenance e) {
-        if (e.getDateDebut() != null && e.getDateFin() != null
-                && e.getDateFin().isBefore(e.getDateDebut())) {
-            throw new IllegalArgumentException(
-                    "La date de fin ne peut pas être antérieure à la date de début");
-        }
     }
 }

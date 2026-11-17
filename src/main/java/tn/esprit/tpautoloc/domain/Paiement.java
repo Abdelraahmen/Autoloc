@@ -9,6 +9,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Entity
+@Table(name = "paiement")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -19,16 +20,17 @@ public class Paiement {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idPaiement;
 
-    @Column(precision = 10, scale = 2)
     private BigDecimal montant;
-
     private LocalDate datePaiement;
 
     @Enumerated(EnumType.STRING)
+    @Column(length = 50)
     private ModePaiement modePaiement;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+
+    @ManyToOne
     @JoinColumn(name = "contrat_id")
+
     @JsonBackReference("contrat-paiements")
     private Contrat contrat;
 }
