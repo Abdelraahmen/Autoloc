@@ -21,7 +21,7 @@ class RepositoryTests {
     private IAgenceRepository agenceRepository;
 
     @Autowired
-    private IClientRepository clientRepository;
+    private IclientRepository clientRepository;
 
     @Autowired
     private IVehiculeRepository vehiculeRepository;

@@ -13,7 +13,7 @@ import tn.esprit.tpautoloc.repository.IclientRepository;
 import tn.esprit.tpautoloc.repository.IReservationRepository;
 import tn.esprit.tpautoloc.repository.IVehiculeRepository;
 import tn.esprit.tpautoloc.service.IReservationService;
-import tn.esprit.tpautoloc.service.observer.ReservationSubject;
+import tn.esprit.tpautoloc.observer.ReservationSubject;
 import tn.esprit.tpautoloc.web.dto.ReservationRequestDTO;
 import tn.esprit.tpautoloc.web.dto.ReservationResponseDTO;
 import tn.esprit.tpautoloc.web.mapper.ReservationMapper;

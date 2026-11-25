@@ -7,7 +7,7 @@ import tn.esprit.tpautoloc.domain.Client;
 import tn.esprit.tpautoloc.domain.Reservation;
 import tn.esprit.tpautoloc.domain.enums.StatutReservation;
 import tn.esprit.tpautoloc.service.impl.ReservationServiceImpl;
-import tn.esprit.tpautoloc.service.observer.ReservationSubject;
+import tn.esprit.tpautoloc.observer.ReservationSubject;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;

@@ -1,9 +1,9 @@
 package tn.esprit.tpautoloc.service.factory;
 
 import org.springframework.stereotype.Component;
-import tn.esprit.tpautoloc.service.observer.EmailNotificationObserver;
-import tn.esprit.tpautoloc.service.observer.IReservationObserver;
-import tn.esprit.tpautoloc.service.observer.SmsNotificationObserver;
+import tn.esprit.tpautoloc.observer.EmailNotificationObserver;
+import tn.esprit.tpautoloc.observer.IReservationObserver;
+import tn.esprit.tpautoloc.observer.SmsNotificationObserver;
 
 /**
  * Patron GoF : FACTORY METHOD appliqué aux observateurs de notification.
