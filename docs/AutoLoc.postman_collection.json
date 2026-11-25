@@ -1,7 +1,11 @@
 {
   "info": {
-    "name": "AutoLoc",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "_postman_id": "08b513cf-0f4b-453d-bb38-90b41e27deaf",
+    "name": "AutoLoc - Atelier 6 & 7 - Validation (v2 complet)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "59134764",
+    "_collection_link": "https://go.postman.co/collection/59134764-08b513cf-0f4b-453d-bb38-90b41e27deaf?source=collection_link",
+    "description": "Collection mise à jour en conservant les requêtes d’origine pertinentes, en corrigeant les corps/variables et en ajoutant les affectations Atelier 7. Les deux anciennes requêtes PUT de réservation sont conservées dans un dossier séparé car le contrôleur actuel ne propose pas de PUT."
   },
   "item": [
     {
@@ -9,11 +13,6 @@
       "item": [
         {
           "name": "Lister les contrats",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": "{{baseUrl}}/api/contrats"
-          },
           "event": [
             {
               "listen": "test",
@@ -24,15 +23,25 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Consulter un contrat inexistant",
+          ],
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/api/contrats/9999"
+            "url": {
+              "raw": "{{baseUrl}}/api/contrats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "contrats"
+              ]
+            }
           },
+          "response": []
+        },
+        {
+          "name": "Consulter un contrat inexistant",
           "event": [
             {
               "listen": "test",
@@ -43,24 +52,26 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/contrats/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "contrats",
+                "9999"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "Créer un contrat",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/api/contrats",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"dateSignature\": \"2026-11-02\",\n  \"montantTotal\": 480.0,\n  \"valide\": true\n}"
-            }
-          },
           "event": [
             {
               "listen": "test",
@@ -68,14 +79,11 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Statut 201\", () => pm.response.to.have.status(201));",
-                  "pm.environment.set(\"contratId\", pm.response.json().idContrat);"
+                  "pm.environment.set(\"contratId\", pm.response.json().id);"
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Créer un contrat avec un identifiant",
+          ],
           "request": {
             "method": "POST",
             "header": [
@@ -84,12 +92,25 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/contrats",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"dateSignature\": \"2026-11-02\",\n  \"montantTotal\": 480.0,\n  \"valide\": true,\n  \"idContrat\": 5\n}"
+              "raw": "{\n  \"dateSignature\": \"2026-11-02\",\n  \"montantTotal\": 480.0,\n  \"valide\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/contrats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "contrats"
+              ]
             }
           },
+          "response": []
+        },
+        {
+          "name": "Créer un contrat avec un identifiant",
           "event": [
             {
               "listen": "test",
@@ -100,10 +121,7 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Créer un contrat avec ses paiements",
+          ],
           "request": {
             "method": "POST",
             "header": [
@@ -112,12 +130,25 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/contrats",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"dateSignature\": \"2026-11-02\",\n  \"montantTotal\": 480.0,\n  \"valide\": true,\n  \"paiements\": [\n    {\n      \"montant\": 150.0,\n      \"datePaiement\": \"2026-11-02\",\n      \"modePaiement\": \"CARTE\"\n    },\n    {\n      \"montant\": 330.0,\n      \"datePaiement\": \"2026-11-06\",\n      \"modePaiement\": \"VIREMENT\"\n    }\n  ]\n}"
+              "raw": "{\n  \"dateSignature\": \"2026-11-02\",\n  \"montantTotal\": 480.0,\n  \"valide\": true,\n  \"idContrat\": 5\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/contrats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "contrats"
+              ]
             }
           },
+          "response": []
+        },
+        {
+          "name": "Créer un contrat avec ses paiements",
           "event": [
             {
               "listen": "test",
@@ -125,28 +156,38 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Statut 201\", () => pm.response.to.have.status(201));",
-                  "pm.environment.set(\"contratPaiementsId\", pm.response.json().idContrat);"
+                  "pm.environment.set(\"contratPaiementsId\", pm.response.json().id);"
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Modifier un contrat",
+          ],
           "request": {
-            "method": "PUT",
+            "method": "POST",
             "header": [
               {
                 "key": "Content-Type",
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/contrats/{{contratId}}",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"dateSignature\": \"2026-11-02\",\n  \"montantTotal\": 520.0,\n  \"valide\": true\n}"
+              "raw": "{\n  \"dateSignature\": \"2026-11-02\",\n  \"montantTotal\": 480.0,\n  \"valide\": true,\n  \"paiements\": [\n    {\n      \"montant\": 150.0,\n      \"datePaiement\": \"2026-11-02\",\n      \"modePaiement\": \"CARTE\"\n    },\n    {\n      \"montant\": 330.0,\n      \"datePaiement\": \"2026-11-06\",\n      \"modePaiement\": \"VIREMENT\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/contrats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "contrats"
+              ]
             }
           },
+          "response": []
+        },
+        {
+          "name": "Modifier un contrat",
           "event": [
             {
               "listen": "test",
@@ -158,10 +199,7 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Modifier un contrat inexistant",
+          ],
           "request": {
             "method": "PUT",
             "header": [
@@ -170,12 +208,26 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/contrats/9999",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"dateSignature\": \"2026-11-02\",\n  \"montantTotal\": 480.0,\n  \"valide\": true\n}"
+              "raw": "{\n  \"dateSignature\": \"2026-11-02\",\n  \"montantTotal\": 520.0,\n  \"valide\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/contrats/{{contratId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "contrats",
+                "{{contratId}}"
+              ]
             }
           },
+          "response": []
+        },
+        {
+          "name": "Modifier un contrat inexistant",
           "event": [
             {
               "listen": "test",
@@ -186,10 +238,7 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Modifier avec montant négatif",
+          ],
           "request": {
             "method": "PUT",
             "header": [
@@ -198,12 +247,26 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/contrats/{{contratId}}",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"dateSignature\": \"2026-11-02\",\n  \"montantTotal\": -1,\n  \"valide\": true\n}"
+              "raw": "{\n  \"dateSignature\": \"2026-11-02\",\n  \"montantTotal\": 480.0,\n  \"valide\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/contrats/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "contrats",
+                "9999"
+              ]
             }
           },
+          "response": []
+        },
+        {
+          "name": "Modifier avec montant négatif",
           "event": [
             {
               "listen": "test",
@@ -214,15 +277,35 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateSignature\": \"2026-11-02\",\n  \"montantTotal\": -1,\n  \"valide\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/contrats/{{contratId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "contrats",
+                "{{contratId}}"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "Supprimer un contrat",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": "{{baseUrl}}/api/contrats/{{contratId}}"
-          },
           "event": [
             {
               "listen": "test",
@@ -233,15 +316,26 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Supprimer à nouveau (404)",
+          ],
           "request": {
             "method": "DELETE",
             "header": [],
-            "url": "{{baseUrl}}/api/contrats/{{contratId}}"
+            "url": {
+              "raw": "{{baseUrl}}/api/contrats/{{contratId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "contrats",
+                "{{contratId}}"
+              ]
+            }
           },
+          "response": []
+        },
+        {
+          "name": "Supprimer à nouveau (404)",
           "event": [
             {
               "listen": "test",
@@ -252,7 +346,23 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/contrats/{{contratId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "contrats",
+                "{{contratId}}"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -261,11 +371,6 @@
       "item": [
         {
           "name": "Lister les paiements",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": "{{baseUrl}}/api/paiements"
-          },
           "event": [
             {
               "listen": "test",
@@ -276,15 +381,25 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Consulter un paiement inexistant",
+          ],
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/api/paiements/9999"
+            "url": {
+              "raw": "{{baseUrl}}/api/paiements",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "paiements"
+              ]
+            }
           },
+          "response": []
+        },
+        {
+          "name": "Consulter un paiement inexistant",
           "event": [
             {
               "listen": "test",
@@ -295,24 +410,26 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/paiements/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "paiements",
+                "9999"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "Créer un paiement (refusé)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/api/paiements",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"montant\": 1\n}"
-            }
-          },
           "event": [
             {
               "listen": "test",
@@ -323,7 +440,31 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"montant\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/paiements",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "paiements"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -332,11 +473,6 @@
       "item": [
         {
           "name": "Lister agences",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": "{{baseUrl}}/api/agences"
-          },
           "event": [
             {
               "listen": "test",
@@ -347,15 +483,25 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Consulter inexistant",
+          ],
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/api/agences/9999"
+            "url": {
+              "raw": "{{baseUrl}}/api/agences",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "agences"
+              ]
+            }
           },
+          "response": []
+        },
+        {
+          "name": "Consulter inexistant",
           "event": [
             {
               "listen": "test",
@@ -366,24 +512,26 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/agences/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "agences",
+                "9999"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "Créer",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/api/agences",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"nom\": \"Agence Tunis\",\n  \"ville\": \"Tunis\",\n  \"adresse\": \"Av. Habib Bourguiba\",\n  \"telephone\": \"71000000\"\n}"
-            }
-          },
           "event": [
             {
               "listen": "test",
@@ -391,14 +539,11 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Statut 201\", () => pm.response.to.have.status(201));",
-                  "pm.environment.set(\"agencesId\", pm.response.json().idAgence);"
+                  "pm.environment.set(\"agencesId\", pm.response.json().id);"
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Créer invalide (400)",
+          ],
           "request": {
             "method": "POST",
             "header": [
@@ -407,12 +552,25 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/agences",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nom\": \"\",\n  \"ville\": \"Tunis\",\n  \"adresse\": \"Av. Habib Bourguiba\",\n  \"telephone\": \"71000000\"\n}"
+              "raw": "{\n  \"nom\": \"Agence Tunis\",\n  \"ville\": \"Tunis\",\n  \"adresse\": \"Av. Habib Bourguiba\",\n  \"telephone\": \"71000000\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/agences",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "agences"
+              ]
             }
           },
+          "response": []
+        },
+        {
+          "name": "Créer invalide (400)",
           "event": [
             {
               "listen": "test",
@@ -423,24 +581,34 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Modifier",
+          ],
           "request": {
-            "method": "PUT",
+            "method": "POST",
             "header": [
               {
                 "key": "Content-Type",
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/agences/{{agencesId}}",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nom\": \"Agence Tunis\",\n  \"ville\": \"Sfax\",\n  \"adresse\": \"Av. Habib Bourguiba\",\n  \"telephone\": \"71000000\"\n}"
+              "raw": "{\n  \"nom\": \"\",\n  \"ville\": \"Tunis\",\n  \"adresse\": \"Av. Habib Bourguiba\",\n  \"telephone\": \"71000000\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/agences",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "agences"
+              ]
             }
           },
+          "response": []
+        },
+        {
+          "name": "Modifier",
           "event": [
             {
               "listen": "test",
@@ -451,10 +619,7 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Modifier inexistant",
+          ],
           "request": {
             "method": "PUT",
             "header": [
@@ -463,12 +628,26 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/agences/9999",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nom\": \"Agence Tunis\",\n  \"ville\": \"Tunis\",\n  \"adresse\": \"Av. Habib Bourguiba\",\n  \"telephone\": \"71000000\"\n}"
+              "raw": "{\n  \"nom\": \"Agence Tunis\",\n  \"ville\": \"Sfax\",\n  \"adresse\": \"Av. Habib Bourguiba\",\n  \"telephone\": \"71000000\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/agences/{{agencesId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "agences",
+                "{{agencesId}}"
+              ]
             }
           },
+          "response": []
+        },
+        {
+          "name": "Modifier inexistant",
           "event": [
             {
               "listen": "test",
@@ -479,15 +658,35 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Agence Tunis\",\n  \"ville\": \"Tunis\",\n  \"adresse\": \"Av. Habib Bourguiba\",\n  \"telephone\": \"71000000\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/agences/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "agences",
+                "9999"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "Supprimer",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": "{{baseUrl}}/api/agences/{{agencesId}}"
-          },
           "event": [
             {
               "listen": "test",
@@ -498,15 +697,26 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Supprimer à nouveau (404)",
+          ],
           "request": {
             "method": "DELETE",
             "header": [],
-            "url": "{{baseUrl}}/api/agences/{{agencesId}}"
+            "url": {
+              "raw": "{{baseUrl}}/api/agences/{{agencesId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "agences",
+                "{{agencesId}}"
+              ]
+            }
           },
+          "response": []
+        },
+        {
+          "name": "Supprimer à nouveau (404)",
           "event": [
             {
               "listen": "test",
@@ -517,7 +727,23 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/agences/{{agencesId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "agences",
+                "{{agencesId}}"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -526,11 +752,6 @@
       "item": [
         {
           "name": "Lister employes",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": "{{baseUrl}}/api/employes"
-          },
           "event": [
             {
               "listen": "test",
@@ -541,15 +762,25 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Consulter inexistant",
+          ],
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/api/employes/9999"
+            "url": {
+              "raw": "{{baseUrl}}/api/employes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "employes"
+              ]
+            }
           },
+          "response": []
+        },
+        {
+          "name": "Consulter inexistant",
           "event": [
             {
               "listen": "test",
@@ -560,39 +791,38 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/employes/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "employes",
+                "9999"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "Créer",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/api/employes",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"nom\": \"Ben Ali\",\n  \"prenom\": \"Sami\",\n  \"role\": \"AGENT\",\n  \"agence\": {\n    \"idAgence\": 1\n  }\n}"
-            }
-          },
           "event": [
             {
               "listen": "test",
               "script": {
-                "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Statut 201\", () => pm.response.to.have.status(201));",
-                  "pm.environment.set(\"employesId\", pm.response.json().idEmploye);"
-                ]
+                  "pm.environment.set(\"employesId\", pm.response.json().id);"
+                ],
+                "type": "text/javascript"
               }
             }
-          ]
-        },
-        {
-          "name": "Créer invalide (400)",
+          ],
           "request": {
             "method": "POST",
             "header": [
@@ -601,12 +831,25 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/employes",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nom\": \"\",\n  \"role\": \"AGENT\"\n}"
+              "raw": "{\n  \"nom\": \"Ben Ali\",\n  \"prenom\": \"Sami\",\n  \"role\": \"AGENT\",\n  \"agenceId\": \"{{agencesId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/employes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "employes"
+              ]
             }
           },
+          "response": []
+        },
+        {
+          "name": "Créer invalide (400)",
           "event": [
             {
               "listen": "test",
@@ -617,24 +860,34 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Modifier",
+          ],
           "request": {
-            "method": "PUT",
+            "method": "POST",
             "header": [
               {
                 "key": "Content-Type",
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/employes/{{employesId}}",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nom\": \"Ben Ali\",\n  \"prenom\": \"Samir\",\n  \"role\": \"AGENT\"\n}"
+              "raw": "{\n  \"nom\": \"\",\n  \"role\": \"AGENT\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/employes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "employes"
+              ]
             }
           },
+          "response": []
+        },
+        {
+          "name": "Modifier",
           "event": [
             {
               "listen": "test",
@@ -645,10 +898,7 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Modifier inexistant",
+          ],
           "request": {
             "method": "PUT",
             "header": [
@@ -657,12 +907,26 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/employes/9999",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nom\": \"Ben Ali\",\n  \"prenom\": \"Sami\",\n  \"role\": \"AGENT\",\n  \"agence\": {\n    \"idAgence\": 1\n  }\n}"
+              "raw": "{\n  \"nom\": \"Ben Ali\",\n  \"prenom\": \"Samir\",\n  \"role\": \"AGENT\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/employes/{{employesId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "employes",
+                "{{employesId}}"
+              ]
             }
           },
+          "response": []
+        },
+        {
+          "name": "Modifier inexistant",
           "event": [
             {
               "listen": "test",
@@ -673,15 +937,35 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Ben Ali\",\n  \"prenom\": \"Sami\",\n  \"role\": \"AGENT\",\n  \"agenceId\": \"{{agencesId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/employes/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "employes",
+                "9999"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "Supprimer",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": "{{baseUrl}}/api/employes/{{employesId}}"
-          },
           "event": [
             {
               "listen": "test",
@@ -692,15 +976,26 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Supprimer à nouveau (404)",
+          ],
           "request": {
             "method": "DELETE",
             "header": [],
-            "url": "{{baseUrl}}/api/employes/{{employesId}}"
+            "url": {
+              "raw": "{{baseUrl}}/api/employes/{{employesId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "employes",
+                "{{employesId}}"
+              ]
+            }
           },
+          "response": []
+        },
+        {
+          "name": "Supprimer à nouveau (404)",
           "event": [
             {
               "listen": "test",
@@ -711,7 +1006,23 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/employes/{{employesId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "employes",
+                "{{employesId}}"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -720,11 +1031,6 @@
       "item": [
         {
           "name": "Lister vehicules",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": "{{baseUrl}}/api/vehicules"
-          },
           "event": [
             {
               "listen": "test",
@@ -735,15 +1041,25 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Consulter inexistant",
+          ],
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/api/vehicules/9999"
+            "url": {
+              "raw": "{{baseUrl}}/api/vehicules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vehicules"
+              ]
+            }
           },
+          "response": []
+        },
+        {
+          "name": "Consulter inexistant",
           "event": [
             {
               "listen": "test",
@@ -754,24 +1070,26 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/vehicules/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vehicules",
+                "9999"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "Créer",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/api/vehicules",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"immatriculation\": \"123TU4567\",\n  \"marque\": \"Renault\",\n  \"modele\": \"Clio\",\n  \"tarifJournalier\": 60.0\n}"
-            }
-          },
           "event": [
             {
               "listen": "test",
@@ -779,14 +1097,11 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Statut 201\", () => pm.response.to.have.status(201));",
-                  "pm.environment.set(\"vehiculesId\", pm.response.json().idVehicule);"
+                  "pm.environment.set(\"vehiculesId\", pm.response.json().id);"
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Créer invalide (400)",
+          ],
           "request": {
             "method": "POST",
             "header": [
@@ -795,12 +1110,25 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/vehicules",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"immatriculation\": \"123TU4567\",\n  \"marque\": \"Renault\",\n  \"modele\": \"Clio\",\n  \"tarifJournalier\": -5\n}"
+              "raw": "{\n  \"immatriculation\": \"123TU4567\",\n  \"marque\": \"Renault\",\n  \"modele\": \"Clio\",\n  \"categorie\": \"BERLINE\",\n  \"tarifJournalier\": 60.0,\n  \"statut\": \"DISPONIBLE\",\n  \"agenceId\": \"{{agencesId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/vehicules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vehicules"
+              ]
             }
           },
+          "response": []
+        },
+        {
+          "name": "Créer invalide (400)",
           "event": [
             {
               "listen": "test",
@@ -811,24 +1139,34 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Modifier",
+          ],
           "request": {
-            "method": "PUT",
+            "method": "POST",
             "header": [
               {
                 "key": "Content-Type",
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/vehicules/{{vehiculesId}}",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"immatriculation\": \"123TU4567\",\n  \"marque\": \"Peugeot\",\n  \"modele\": \"Clio\",\n  \"tarifJournalier\": 60.0\n}"
+              "raw": "{\n  \"immatriculation\": \"123TU4567\",\n  \"marque\": \"Renault\",\n  \"modele\": \"Clio\",\n  \"tarifJournalier\": -5\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/vehicules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vehicules"
+              ]
             }
           },
+          "response": []
+        },
+        {
+          "name": "Modifier",
           "event": [
             {
               "listen": "test",
@@ -839,10 +1177,7 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Modifier inexistant",
+          ],
           "request": {
             "method": "PUT",
             "header": [
@@ -851,12 +1186,26 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/vehicules/9999",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"immatriculation\": \"123TU4567\",\n  \"marque\": \"Renault\",\n  \"modele\": \"Clio\",\n  \"tarifJournalier\": 60.0\n}"
+              "raw": "{\n  \"immatriculation\": \"123TU4567\",\n  \"marque\": \"Peugeot\",\n  \"modele\": \"Clio\",\n  \"tarifJournalier\": 60.0\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/vehicules/{{vehiculesId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vehicules",
+                "{{vehiculesId}}"
+              ]
             }
           },
+          "response": []
+        },
+        {
+          "name": "Modifier inexistant",
           "event": [
             {
               "listen": "test",
@@ -867,15 +1216,35 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"immatriculation\": \"123TU4567\",\n  \"marque\": \"Renault\",\n  \"modele\": \"Clio\",\n  \"tarifJournalier\": 60.0\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/vehicules/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vehicules",
+                "9999"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "Supprimer",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": "{{baseUrl}}/api/vehicules/{{vehiculesId}}"
-          },
           "event": [
             {
               "listen": "test",
@@ -886,15 +1255,26 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Supprimer à nouveau (404)",
+          ],
           "request": {
             "method": "DELETE",
             "header": [],
-            "url": "{{baseUrl}}/api/vehicules/{{vehiculesId}}"
+            "url": {
+              "raw": "{{baseUrl}}/api/vehicules/{{vehiculesId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vehicules",
+                "{{vehiculesId}}"
+              ]
+            }
           },
+          "response": []
+        },
+        {
+          "name": "Supprimer à nouveau (404)",
           "event": [
             {
               "listen": "test",
@@ -905,7 +1285,23 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/vehicules/{{vehiculesId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vehicules",
+                "{{vehiculesId}}"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -914,11 +1310,6 @@
       "item": [
         {
           "name": "Lister equipements",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": "{{baseUrl}}/api/equipements"
-          },
           "event": [
             {
               "listen": "test",
@@ -929,15 +1320,25 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Consulter inexistant",
+          ],
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/api/equipements/9999"
+            "url": {
+              "raw": "{{baseUrl}}/api/equipements",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "equipements"
+              ]
+            }
           },
+          "response": []
+        },
+        {
+          "name": "Consulter inexistant",
           "event": [
             {
               "listen": "test",
@@ -948,24 +1349,26 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/equipements/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "equipements",
+                "9999"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "Créer",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/api/equipements",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"libelle\": \"GPS\"\n}"
-            }
-          },
           "event": [
             {
               "listen": "test",
@@ -973,14 +1376,11 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Statut 201\", () => pm.response.to.have.status(201));",
-                  "pm.environment.set(\"equipementsId\", pm.response.json().idEquipement);"
+                  "pm.environment.set(\"equipementsId\", pm.response.json().id);"
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Créer invalide (400)",
+          ],
           "request": {
             "method": "POST",
             "header": [
@@ -989,12 +1389,25 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/equipements",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"libelle\": \"\"\n}"
+              "raw": "{\n  \"libelle\": \"GPS\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/equipements",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "equipements"
+              ]
             }
           },
+          "response": []
+        },
+        {
+          "name": "Créer invalide (400)",
           "event": [
             {
               "listen": "test",
@@ -1005,24 +1418,34 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Modifier",
+          ],
           "request": {
-            "method": "PUT",
+            "method": "POST",
             "header": [
               {
                 "key": "Content-Type",
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/equipements/{{equipementsId}}",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"libelle\": \"Siège bébé\"\n}"
+              "raw": "{\n  \"libelle\": \"\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/equipements",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "equipements"
+              ]
             }
           },
+          "response": []
+        },
+        {
+          "name": "Modifier",
           "event": [
             {
               "listen": "test",
@@ -1033,10 +1456,7 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Modifier inexistant",
+          ],
           "request": {
             "method": "PUT",
             "header": [
@@ -1045,12 +1465,26 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/equipements/9999",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"libelle\": \"GPS\"\n}"
+              "raw": "{\n  \"libelle\": \"Siège bébé\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/equipements/{{equipementsId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "equipements",
+                "{{equipementsId}}"
+              ]
             }
           },
+          "response": []
+        },
+        {
+          "name": "Modifier inexistant",
           "event": [
             {
               "listen": "test",
@@ -1061,15 +1495,35 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"libelle\": \"GPS\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/equipements/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "equipements",
+                "9999"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "Supprimer",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": "{{baseUrl}}/api/equipements/{{equipementsId}}"
-          },
           "event": [
             {
               "listen": "test",
@@ -1080,15 +1534,26 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Supprimer à nouveau (404)",
+          ],
           "request": {
             "method": "DELETE",
             "header": [],
-            "url": "{{baseUrl}}/api/equipements/{{equipementsId}}"
+            "url": {
+              "raw": "{{baseUrl}}/api/equipements/{{equipementsId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "equipements",
+                "{{equipementsId}}"
+              ]
+            }
           },
+          "response": []
+        },
+        {
+          "name": "Supprimer à nouveau (404)",
           "event": [
             {
               "listen": "test",
@@ -1099,7 +1564,23 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/equipements/{{equipementsId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "equipements",
+                "{{equipementsId}}"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -1108,11 +1589,6 @@
       "item": [
         {
           "name": "Lister clients",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": "{{baseUrl}}/api/clients"
-          },
           "event": [
             {
               "listen": "test",
@@ -1123,15 +1599,25 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Consulter inexistant",
+          ],
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/api/clients/9999"
+            "url": {
+              "raw": "{{baseUrl}}/api/clients",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "clients"
+              ]
+            }
           },
+          "response": []
+        },
+        {
+          "name": "Consulter inexistant",
           "event": [
             {
               "listen": "test",
@@ -1142,24 +1628,26 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "clients",
+                "9999"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "Créer",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/api/clients",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"nom\": \"Trabelsi\",\n  \"prenom\": \"Ali\",\n  \"email\": \"ali@test.tn\",\n  \"numPermis\": \"P123\",\n  \"dateInscription\": \"2026-11-01\"\n}"
-            }
-          },
           "event": [
             {
               "listen": "test",
@@ -1167,14 +1655,11 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Statut 201\", () => pm.response.to.have.status(201));",
-                  "pm.environment.set(\"clientsId\", pm.response.json().idClient);"
+                  "pm.environment.set(\"clientsId\", pm.response.json().id);"
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Créer invalide (400)",
+          ],
           "request": {
             "method": "POST",
             "header": [
@@ -1183,12 +1668,25 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/clients",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nom\": \"Trabelsi\",\n  \"email\": \"\"\n}"
+              "raw": "{\n  \"nom\": \"Trabelsi\",\n  \"prenom\": \"Ali\",\n  \"email\": \"ali@test.tn\",\n  \"numPermis\": \"P123\",\n  \"dateInscription\": \"2026-11-01\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/clients",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "clients"
+              ]
             }
           },
+          "response": []
+        },
+        {
+          "name": "Créer invalide (400)",
           "event": [
             {
               "listen": "test",
@@ -1199,24 +1697,34 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Modifier",
+          ],
           "request": {
-            "method": "PUT",
+            "method": "POST",
             "header": [
               {
                 "key": "Content-Type",
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/clients/{{clientsId}}",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nom\": \"Trabelsi\",\n  \"prenom\": \"Ali\",\n  \"email\": \"ali2@test.tn\"\n}"
+              "raw": "{\n  \"nom\": \"Trabelsi\",\n  \"email\": \"\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/clients",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "clients"
+              ]
             }
           },
+          "response": []
+        },
+        {
+          "name": "Modifier",
           "event": [
             {
               "listen": "test",
@@ -1227,10 +1735,7 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Modifier inexistant",
+          ],
           "request": {
             "method": "PUT",
             "header": [
@@ -1239,12 +1744,26 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/clients/9999",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nom\": \"Trabelsi\",\n  \"prenom\": \"Ali\",\n  \"email\": \"ali@test.tn\",\n  \"numPermis\": \"P123\",\n  \"dateInscription\": \"2026-11-01\"\n}"
+              "raw": "{\n  \"nom\": \"Trabelsi\",\n  \"prenom\": \"Ali\",\n  \"email\": \"ali2@test.tn\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/{{clientsId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "clients",
+                "{{clientsId}}"
+              ]
             }
           },
+          "response": []
+        },
+        {
+          "name": "Modifier inexistant",
           "event": [
             {
               "listen": "test",
@@ -1255,15 +1774,35 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Trabelsi\",\n  \"prenom\": \"Ali\",\n  \"email\": \"ali@test.tn\",\n  \"numPermis\": \"P123\",\n  \"dateInscription\": \"2026-11-01\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "clients",
+                "9999"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "Supprimer",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": "{{baseUrl}}/api/clients/{{clientsId}}"
-          },
           "event": [
             {
               "listen": "test",
@@ -1274,15 +1813,26 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Supprimer à nouveau (404)",
+          ],
           "request": {
             "method": "DELETE",
             "header": [],
-            "url": "{{baseUrl}}/api/clients/{{clientsId}}"
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/{{clientsId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "clients",
+                "{{clientsId}}"
+              ]
+            }
           },
+          "response": []
+        },
+        {
+          "name": "Supprimer à nouveau (404)",
           "event": [
             {
               "listen": "test",
@@ -1293,7 +1843,23 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/{{clientsId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "clients",
+                "{{clientsId}}"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -1302,11 +1868,6 @@
       "item": [
         {
           "name": "Lister reservations",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": "{{baseUrl}}/api/reservations"
-          },
           "event": [
             {
               "listen": "test",
@@ -1317,15 +1878,25 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Consulter inexistant",
+          ],
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/api/reservations/9999"
+            "url": {
+              "raw": "{{baseUrl}}/api/reservations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservations"
+              ]
+            }
           },
+          "response": []
+        },
+        {
+          "name": "Consulter inexistant",
           "event": [
             {
               "listen": "test",
@@ -1336,10 +1907,38 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservations/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservations",
+                "9999"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "Créer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Statut 201\", () => pm.response.to.have.status(201));",
+                  "pm.environment.set(\"reservationsId\", pm.response.json().id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [
@@ -1348,41 +1947,103 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/reservations",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"dateDebut\": \"2026-11-10\",\n  \"dateFin\": \"2026-11-15\",\n  \"client\": {\n    \"idClient\": 1\n  },\n  \"vehicule\": {\n    \"idVehicule\": 1\n  }\n}"
+              "raw": "{\n  \"dateDebut\": \"2026-12-01\",\n  \"dateFin\": \"2026-12-06\",\n  \"clientId\": \"{{clientsId}}\",\n  \"vehiculeId\": \"{{vehiculesId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reservations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservations"
+              ]
             }
           },
+          "response": []
+        },
+        {
+          "name": "Modifier",
           "event": [
             {
               "listen": "test",
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Statut 201\", () => pm.response.to.have.status(201));",
-                  "pm.environment.set(\"reservationsId\", pm.response.json().idReservation);"
+                  "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));"
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Créer invalide (400)",
+          ],
           "request": {
-            "method": "POST",
+            "method": "PUT",
             "header": [
               {
                 "key": "Content-Type",
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/reservations",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"dateDebut\": \"2026-11-10\",\n  \"dateFin\": \"2026-11-01\"\n}"
+              "raw": "{\n  \"dateDebut\": \"2026-12-02\",\n  \"dateFin\": \"2026-12-08\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reservations/{{reservationsId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservations",
+                "{{reservationsId}}"
+              ]
             }
           },
+          "response": []
+        },
+        {
+          "name": "Modifier inexistant (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Statut 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateDebut\": \"2026-12-03\",\n  \"dateFin\": \"2026-12-09\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reservations/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservations",
+                "9999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Créer invalide (400)",
           "event": [
             {
               "listen": "test",
@@ -1393,71 +2054,34 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Modifier",
+          ],
           "request": {
-            "method": "PUT",
+            "method": "POST",
             "header": [
               {
                 "key": "Content-Type",
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/reservations/{{reservationsId}}",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"dateDebut\": \"2026-11-10\",\n  \"dateFin\": \"2026-11-20\"\n}"
+              "raw": "{\n  \"dateDebut\": \"2026-11-10\",\n  \"dateFin\": \"2026-11-01\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reservations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservations"
+              ]
             }
           },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "Modifier inexistant",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/api/reservations/9999",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"dateDebut\": \"2026-11-10\",\n  \"dateFin\": \"2026-11-15\",\n  \"client\": {\n    \"idClient\": 1\n  },\n  \"vehicule\": {\n    \"idVehicule\": 1\n  }\n}"
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Statut 404\", () => pm.response.to.have.status(404));"
-                ]
-              }
-            }
-          ]
+          "response": []
         },
         {
           "name": "Supprimer",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": "{{baseUrl}}/api/reservations/{{reservationsId}}"
-          },
           "event": [
             {
               "listen": "test",
@@ -1468,15 +2092,26 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Supprimer à nouveau (404)",
+          ],
           "request": {
             "method": "DELETE",
             "header": [],
-            "url": "{{baseUrl}}/api/reservations/{{reservationsId}}"
+            "url": {
+              "raw": "{{baseUrl}}/api/reservations/{{reservationsId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservations",
+                "{{reservationsId}}"
+              ]
+            }
           },
+          "response": []
+        },
+        {
+          "name": "Supprimer à nouveau (404)",
           "event": [
             {
               "listen": "test",
@@ -1487,7 +2122,23 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservations/{{reservationsId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservations",
+                "{{reservationsId}}"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -1496,11 +2147,6 @@
       "item": [
         {
           "name": "Lister maintenances",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": "{{baseUrl}}/api/maintenances"
-          },
           "event": [
             {
               "listen": "test",
@@ -1511,15 +2157,25 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Consulter inexistant",
+          ],
           "request": {
             "method": "GET",
             "header": [],
-            "url": "{{baseUrl}}/api/maintenances/9999"
+            "url": {
+              "raw": "{{baseUrl}}/api/maintenances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "maintenances"
+              ]
+            }
           },
+          "response": []
+        },
+        {
+          "name": "Consulter inexistant",
           "event": [
             {
               "listen": "test",
@@ -1530,39 +2186,38 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/maintenances/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "maintenances",
+                "9999"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "Créer",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/api/maintenances",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"dateDebut\": \"2026-11-10\",\n  \"dateFin\": \"2026-11-12\",\n  \"description\": \"Vidange\",\n  \"vehicule\": {\n    \"idVehicule\": 1\n  }\n}"
-            }
-          },
           "event": [
             {
               "listen": "test",
               "script": {
-                "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Statut 201\", () => pm.response.to.have.status(201));",
-                  "pm.environment.set(\"maintenancesId\", pm.response.json().idMaintenance);"
-                ]
+                  "pm.environment.set(\"maintenancesId\", pm.response.json().id);"
+                ],
+                "type": "text/javascript"
               }
             }
-          ]
-        },
-        {
-          "name": "Créer invalide (400)",
+          ],
           "request": {
             "method": "POST",
             "header": [
@@ -1571,12 +2226,25 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/maintenances",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"dateDebut\": \"2026-11-10\",\n  \"dateFin\": \"2026-11-01\"\n}"
+              "raw": "{\n  \"dateDebut\": \"2026-11-10\",\n  \"dateFin\": \"2026-11-12\",\n  \"description\": \"Vidange\",\n  \"vehiculeId\": \"{{vehiculesId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/maintenances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "maintenances"
+              ]
             }
           },
+          "response": []
+        },
+        {
+          "name": "Créer invalide (400)",
           "event": [
             {
               "listen": "test",
@@ -1587,24 +2255,34 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Modifier",
+          ],
           "request": {
-            "method": "PUT",
+            "method": "POST",
             "header": [
               {
                 "key": "Content-Type",
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/maintenances/{{maintenancesId}}",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"dateDebut\": \"2026-11-10\",\n  \"dateFin\": \"2026-11-13\",\n  \"description\": \"Freins\"\n}"
+              "raw": "{\n  \"dateDebut\": \"2026-11-10\",\n  \"dateFin\": \"2026-11-01\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/maintenances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "maintenances"
+              ]
             }
           },
+          "response": []
+        },
+        {
+          "name": "Modifier",
           "event": [
             {
               "listen": "test",
@@ -1615,10 +2293,7 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Modifier inexistant",
+          ],
           "request": {
             "method": "PUT",
             "header": [
@@ -1627,12 +2302,26 @@
                 "value": "application/json"
               }
             ],
-            "url": "{{baseUrl}}/api/maintenances/9999",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"dateDebut\": \"2026-11-10\",\n  \"dateFin\": \"2026-11-12\",\n  \"description\": \"Vidange\",\n  \"vehicule\": {\n    \"idVehicule\": 1\n  }\n}"
+              "raw": "{\n  \"dateDebut\": \"2026-11-10\",\n  \"dateFin\": \"2026-11-13\",\n  \"description\": \"Freins\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/maintenances/{{maintenancesId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "maintenances",
+                "{{maintenancesId}}"
+              ]
             }
           },
+          "response": []
+        },
+        {
+          "name": "Modifier inexistant",
           "event": [
             {
               "listen": "test",
@@ -1643,15 +2332,35 @@
                 ]
               }
             }
-          ]
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateDebut\": \"2026-11-10\",\n  \"dateFin\": \"2026-11-12\",\n  \"description\": \"Vidange\",\n  \"vehiculeId\": \"{{vehiculesId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/maintenances/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "maintenances",
+                "9999"
+              ]
+            }
+          },
+          "response": []
         },
         {
           "name": "Supprimer",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": "{{baseUrl}}/api/maintenances/{{maintenancesId}}"
-          },
           "event": [
             {
               "listen": "test",
@@ -1662,15 +2371,26 @@
                 ]
               }
             }
-          ]
-        },
-        {
-          "name": "Supprimer à nouveau (404)",
+          ],
           "request": {
             "method": "DELETE",
             "header": [],
-            "url": "{{baseUrl}}/api/maintenances/{{maintenancesId}}"
+            "url": {
+              "raw": "{{baseUrl}}/api/maintenances/{{maintenancesId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "maintenances",
+                "{{maintenancesId}}"
+              ]
+            }
           },
+          "response": []
+        },
+        {
+          "name": "Supprimer à nouveau (404)",
           "event": [
             {
               "listen": "test",
@@ -1681,7 +2401,253 @@
                 ]
               }
             }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/maintenances/{{maintenancesId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "maintenances",
+                "{{maintenancesId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Affectations Atelier 7",
+      "item": [
+        {
+          "name": "Affecter véhicule à agence",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/vehicules/{{vehiculesId}}/affecter/{{agencesId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vehicules",
+                "{{vehiculesId}}",
+                "affecter",
+                "{{agencesId}}"
+              ]
+            },
+            "description": "Affecte le véhicule créé à l’agence créée. Réponse attendue : 204."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204 - opération réussie\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
           ]
+        },
+        {
+          "name": "Désaffecter véhicule",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/vehicules/{{vehiculesId}}/desaffecter",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vehicules",
+                "{{vehiculesId}}",
+                "desaffecter"
+              ]
+            },
+            "description": "Retire le rattachement du véhicule à son agence. Réponse attendue : 204."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204 - opération réussie\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Affecter employé à agence",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/employes/{{employesId}}/affecter/{{agencesId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "employes",
+                "{{employesId}}",
+                "affecter",
+                "{{agencesId}}"
+              ]
+            },
+            "description": "Affecte l’employé créé à l’agence créée. Réponse attendue : 204."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204 - opération réussie\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Désaffecter employé",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/employes/{{employesId}}/desaffecter",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "employes",
+                "{{employesId}}",
+                "desaffecter"
+              ]
+            },
+            "description": "Retire le rattachement de l’employé à son agence. Réponse attendue : 204."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204 - opération réussie\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "description": "Tests des quatre opérations PUT demandées dans Atelier 7. Exécuter après avoir créé une agence, un véhicule et un employé."
+    },
+    {
+      "name": "Réservations — endpoints non implémentés (référence)",
+      "description": "Ces deux requêtes ont été conservées de la collection d’origine. Le contrôleur actuel ne possède pas de méthode PUT pour les réservations; elles sont uniquement là pour garder la trace des anciens tests et ne valident pas une fonctionnalité de modification.",
+      "item": [
+        {
+          "name": "Modifier — NON SUPPORTÉ (PUT absent du contrôleur)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PUT Reservation non exposé par le contrôleur (404)\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateDebut\": \"2026-11-10\",\n  \"dateFin\": \"2026-11-20\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reservations/{{reservationsId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservations",
+                "{{reservationsId}}"
+              ]
+            },
+            "description": "Conservé depuis la collection originale pour référence. Le ReservationController actuel ne déclare aucun endpoint PUT /reservations/{id}; ce test renvoie donc 404 et ne doit pas être compté comme une fonctionnalité implémentée."
+          },
+          "response": []
+        },
+        {
+          "name": "Modifier inexistant — NON SUPPORTÉ (PUT absent du contrôleur)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"PUT Reservation non exposé par le contrôleur (404)\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateDebut\": \"2026-11-10\",\n  \"dateFin\": \"2026-11-15\",\n  \"client\": {\n    \"idClient\": 1\n  },\n  \"vehicule\": {\n    \"idVehicule\": 1\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reservations/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reservations",
+                "9999"
+              ]
+            },
+            "description": "Conservé depuis la collection originale pour référence. Le ReservationController actuel ne déclare aucun endpoint PUT /reservations/{id}; ce test renvoie donc 404 et ne doit pas être compté comme une fonctionnalité implémentée."
+          },
+          "response": []
         }
       ]
     }

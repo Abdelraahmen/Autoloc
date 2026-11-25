@@ -16,6 +16,7 @@ import tn.esprit.tpautoloc.service.IReservationService;
 import tn.esprit.tpautoloc.observer.ReservationSubject;
 import tn.esprit.tpautoloc.web.dto.ReservationRequestDTO;
 import tn.esprit.tpautoloc.web.dto.ReservationResponseDTO;
+import tn.esprit.tpautoloc.web.dto.ReservationUpdateDTO;
 import tn.esprit.tpautoloc.web.mapper.ReservationMapper;
 
 import java.util.List;
@@ -49,6 +50,40 @@ public class ReservationServiceImpl implements IReservationService {
         Reservation saved = reservationRepository.save(reservation);
         reservationSubject.notifierConfirmation(saved);
         return reservationMapper.toDto(saved);
+    }
+
+    @Override
+    public ReservationResponseDTO update(Long id, ReservationUpdateDTO dto) {
+        Reservation reservation = reservationRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Reservation", id));
+
+        if (dto.getClientId() != null) {
+            Client client = clientRepository.findById(dto.getClientId())
+                    .orElseThrow(() -> new ResourceNotFoundException("Client", dto.getClientId()));
+            reservation.setClient(client);
+        }
+        if (dto.getVehiculeId() != null) {
+            Vehicule vehicule = vehiculeRepository.findById(dto.getVehiculeId())
+                    .orElseThrow(() -> new ResourceNotFoundException("Vehicule", dto.getVehiculeId()));
+            reservation.setVehicule(vehicule);
+        }
+
+        if (dto.getDateDebut() != null) {
+            reservation.setDateDebut(dto.getDateDebut());
+        }
+        if (dto.getDateFin() != null) {
+            reservation.setDateFin(dto.getDateFin());
+        }
+        if (reservation.getDateDebut() == null || reservation.getDateFin() == null
+                || !reservation.getDateFin().isAfter(reservation.getDateDebut())) {
+            throw new IllegalArgumentException("La date de fin doit être postérieure à la date de début");
+        }
+        if (dto.getDateDebut() == null && dto.getDateFin() == null
+                && dto.getClientId() == null && dto.getVehiculeId() == null) {
+            throw new IllegalArgumentException("Au moins un champ doit être fourni pour modifier la réservation");
+        }
+
+        return reservationMapper.toDto(reservationRepository.save(reservation));
     }
 
     @Override

@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import tn.esprit.tpautoloc.service.IReservationService;
 import tn.esprit.tpautoloc.web.dto.ReservationRequestDTO;
 import tn.esprit.tpautoloc.web.dto.ReservationResponseDTO;
+import tn.esprit.tpautoloc.web.dto.ReservationUpdateDTO;
 import tn.esprit.tpautoloc.web.validator.ReservationRequestValidator;
 
 import java.util.List;
@@ -50,6 +51,13 @@ public class ReservationController {
 
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(reservationService.create(dto));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<ReservationResponseDTO> update(
+            @PathVariable Long id,
+            @Valid @RequestBody ReservationUpdateDTO dto) {
+        return ResponseEntity.ok(reservationService.update(id, dto));
     }
 
     @DeleteMapping("/{id}")

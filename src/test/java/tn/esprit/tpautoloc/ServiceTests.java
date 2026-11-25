@@ -268,7 +268,7 @@ class ServiceTests {
         assertNotNull(id);
 
         equipementService.findAll().forEach(x -> System.out.println("Équipement : "
-                + x.getIdEquipement() + " - " + x.getLibelle()));
+                + x.getId() + " - " + x.getLibelle()));
         assertEquals("Siège bébé", equipementService.findById(id).getLibelle());
         assertNotNull(equipementService.findById(id));
 
@@ -292,7 +292,7 @@ class ServiceTests {
         assertNotNull(id);
 
         maintenanceService.findAll().forEach(x -> System.out.println("Maintenance : "
-                + x.getIdMaintenance() + " - " + x.getDescription()));
+                + x.getId() + " - " + x.getDescription()));
         assertEquals("Changement des pneus", maintenanceService.findById(id).getDescription());
         assertNotNull(maintenanceService.findById(id));
 
