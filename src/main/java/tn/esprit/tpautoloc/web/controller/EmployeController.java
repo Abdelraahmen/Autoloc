@@ -1,5 +1,6 @@
 package tn.esprit.tpautoloc.web.controller;
 
+import tn.esprit.tpautoloc.domain.enums.RoleEmploye;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -57,5 +58,23 @@ public class EmployeController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void desaffecterDeAgence(@PathVariable Long employeId) {
         employeService.desaffecterEmployeDeAgence(employeId);
+    }
+
+    // ---- Atelier 8 ----
+
+    @GetMapping("/agence")
+    public ResponseEntity<List<EmployeDTO>> findByAgenceNom(@RequestParam String nomAgence) {
+        return ResponseEntity.ok(employeService.findByAgenceNom(nomAgence));
+    }
+
+    @GetMapping("/recherche")
+    public ResponseEntity<List<EmployeDTO>> findByAgenceAndRole(
+            @RequestParam Long agenceId, @RequestParam RoleEmploye role) {
+        return ResponseEntity.ok(employeService.findByAgenceAndRole(agenceId, role));
+    }
+
+    @GetMapping("/nom")
+    public ResponseEntity<List<EmployeDTO>> findByNom(@RequestParam String nom) {
+        return ResponseEntity.ok(employeService.findByNomContaining(nom));
     }
 }

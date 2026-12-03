@@ -1,5 +1,7 @@
 package tn.esprit.tpautoloc.service.impl;
 
+import java.time.LocalDate;
+import tn.esprit.tpautoloc.web.dto.ChiffreAffaireAgenceDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -58,5 +60,23 @@ public class ContratServiceImpl implements IContratService {
             throw new ResourceNotFoundException("Contrat", id);
         }
         contratRepository.deleteById(id);
+    }
+
+    // ---- Atelier 8 ----
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ChiffreAffaireAgenceDTO> chiffreAffaireParAgence() {
+        return contratRepository.chiffreAffaireParAgence();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ContratDTO> trouverContratsAEcheanceProche(LocalDate aujourdhui, LocalDate dateLimite) {
+        if (dateLimite.isBefore(aujourdhui)) {
+            throw new IllegalArgumentException("La date limite doit être postérieure ou égale à la date de départ");
+        }
+        return contratRepository.trouverContratsAEcheanceProche(aujourdhui, dateLimite).stream()
+                .map(contratMapper::toDto).toList();
     }
 }

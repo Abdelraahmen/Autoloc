@@ -10,4 +10,8 @@ public interface IAgenceService {
     List<AgenceDTO> findAll();
     AgenceDTO update(Long id, AgenceDTO dto);
     void deleteById(Long id);
+
+    // ---- Atelier 8 ----
+    List<AgenceDTO> findByVille(String ville);
+    List<AgenceDTO> findByNomContaining(String nom);
 }

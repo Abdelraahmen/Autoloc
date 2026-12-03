@@ -1,5 +1,10 @@
 package tn.esprit.tpautoloc.service.impl;
 
+import java.time.LocalDate;
+import tn.esprit.tpautoloc.domain.enums.StatutVehicule;
+import tn.esprit.tpautoloc.domain.enums.CategorieVehicule;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Page;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -93,5 +98,44 @@ public class VehiculeServiceImpl implements IVehiculeService {
         }
         vehicule.setAgence(null);
         vehiculeRepository.save(vehicule);
+    }
+
+    // ---- Atelier 8 ----
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeDTO> findByAgenceVille(String ville) {
+        return vehiculeRepository.findByAgenceVille(ville).stream().map(vehiculeMapper::toDto).toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<VehiculeDTO> findByStatut(StatutVehicule statut, Pageable pageable) {
+        return vehiculeRepository.findByStatut(statut, pageable).map(vehiculeMapper::toDto);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeDTO> findByVilleAndCategorie(String ville, CategorieVehicule categorie) {
+        return vehiculeRepository.findByAgence_VilleAndCategorie(ville, categorie).stream()
+                .map(vehiculeMapper::toDto).toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeDTO> rechercherDisponibles(String ville, CategorieVehicule categorie,
+                                                   LocalDate dateDebut, LocalDate dateFin) {
+        if (dateDebut == null || dateFin == null || !dateFin.isAfter(dateDebut)) {
+            throw new IllegalArgumentException("La date de fin doit être postérieure à la date de début");
+        }
+        return vehiculeRepository.rechercherVehiculesDisponibles(ville, categorie, dateDebut, dateFin).stream()
+                .map(vehiculeMapper::toDto).toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<VehiculeDTO> trouverVehiculesAReleaser(LocalDate aujourdhui) {
+        return vehiculeRepository.trouverVehiculesAReleaser(aujourdhui).stream()
+                .map(vehiculeMapper::toDto).toList();
     }
 }

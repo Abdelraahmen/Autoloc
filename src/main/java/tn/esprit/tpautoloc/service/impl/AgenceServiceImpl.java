@@ -60,4 +60,18 @@ public class AgenceServiceImpl implements IAgenceService {
         }
         agenceRepository.deleteById(id);
     }
+
+    // ---- Atelier 8 ----
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<AgenceDTO> findByVille(String ville) {
+        return agenceRepository.findAllByVille(ville).stream().map(agenceMapper::toDto).toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<AgenceDTO> findByNomContaining(String nom) {
+        return agenceRepository.findAllByNomContaining(nom).stream().map(agenceMapper::toDto).toList();
+    }
 }

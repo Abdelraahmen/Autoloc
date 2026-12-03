@@ -1,5 +1,6 @@
 package tn.esprit.tpautoloc.service.impl;
 
+import tn.esprit.tpautoloc.domain.enums.RoleEmploye;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -90,5 +91,26 @@ public class EmployeServiceImpl implements IEmployeService {
         }
         employe.setAgence(null);
         employeRepository.save(employe);
+    }
+
+    // ---- Atelier 8 ----
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<EmployeDTO> findByAgenceNom(String nomAgence) {
+        return employeRepository.findByAgenceNom(nomAgence).stream().map(employeMapper::toDto).toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<EmployeDTO> findByAgenceAndRole(Long agenceId, RoleEmploye role) {
+        return employeRepository.findByAgence_IdAgenceAndRole(agenceId, role).stream()
+                .map(employeMapper::toDto).toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<EmployeDTO> findByNomContaining(String nom) {
+        return employeRepository.findByNomContaining(nom).stream().map(employeMapper::toDto).toList();
     }
 }

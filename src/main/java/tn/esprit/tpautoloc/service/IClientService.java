@@ -10,4 +10,10 @@ public interface IClientService {
     List<ClientDTO> findAll();
     ClientDTO update(Long id, ClientDTO dto);
     void deleteById(Long id);
+
+    // ---- Atelier 8 ----
+    ClientDTO findByEmail(String email);
+    ClientDTO findByNumPermis(String numPermis);
+    List<ClientDTO> findByNomContaining(String nom);
+    boolean existsByEmail(String email);
 }

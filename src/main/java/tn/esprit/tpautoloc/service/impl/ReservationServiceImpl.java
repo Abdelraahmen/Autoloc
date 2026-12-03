@@ -1,5 +1,8 @@
 package tn.esprit.tpautoloc.service.impl;
 
+import java.time.LocalDate;
+import org.springframework.data.domain.Pageable;
+import tn.esprit.tpautoloc.web.dto.TopClientDTO;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -129,5 +132,34 @@ public class ReservationServiceImpl implements IReservationService {
                 reservation.getClient().getEmail());
         reservationSubject.notifierAnnulation(reservation);
         return reservation;
+    }
+
+    // ---- Atelier 8 ----
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationResponseDTO> findByClient(Long clientId) {
+        return reservationRepository.findByClientIdClient(clientId).stream().map(reservationMapper::toDto).toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationResponseDTO> findByStatut(StatutReservation statut) {
+        return reservationRepository.findByStatut(statut).stream().map(reservationMapper::toDto).toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationResponseDTO> findByDateDebutBetween(LocalDate debut, LocalDate fin) {
+        if (fin.isBefore(debut)) {
+            throw new IllegalArgumentException("La date de fin doit être postérieure ou égale à la date de début");
+        }
+        return reservationRepository.findByDateDebutBetween(debut, fin).stream().map(reservationMapper::toDto).toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<TopClientDTO> topClients(Pageable pageable) {
+        return reservationRepository.topClients(pageable);
     }
 }

@@ -1,5 +1,7 @@
 package tn.esprit.tpautoloc.web.controller;
 
+import java.time.LocalDate;
+import org.springframework.format.annotation.DateTimeFormat;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -43,5 +45,15 @@ public class ContratController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteById(@PathVariable Long id) {
         contratService.deleteById(id);
+    }
+
+    // ---- Atelier 8 ----
+
+    @GetMapping("/echeances")
+    public ResponseEntity<List<ContratDTO>> echeances(
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate aujourdhui,
+            @RequestParam(defaultValue = "7") int jours) {
+        LocalDate debut = aujourdhui != null ? aujourdhui : LocalDate.now();
+        return ResponseEntity.ok(contratService.trouverContratsAEcheanceProche(debut, debut.plusDays(jours)));
     }
 }

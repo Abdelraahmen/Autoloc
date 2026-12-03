@@ -44,4 +44,16 @@ public class AgenceController {
     public void deleteById(@PathVariable Long id) {
         agenceService.deleteById(id);
     }
+
+    // ---- Atelier 8 ----
+
+    @GetMapping("/ville")
+    public ResponseEntity<List<AgenceDTO>> findByVille(@RequestParam String ville) {
+        return ResponseEntity.ok(agenceService.findByVille(ville));
+    }
+
+    @GetMapping("/recherche")
+    public ResponseEntity<List<AgenceDTO>> findByNom(@RequestParam String nom) {
+        return ResponseEntity.ok(agenceService.findByNomContaining(nom));
+    }
 }

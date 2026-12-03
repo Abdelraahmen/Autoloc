@@ -1,5 +1,12 @@
 package tn.esprit.tpautoloc.web.controller;
 
+import java.time.LocalDate;
+import tn.esprit.tpautoloc.service.IContratService;
+import tn.esprit.tpautoloc.web.dto.ChiffreAffaireAgenceDTO;
+import tn.esprit.tpautoloc.web.dto.TopClientDTO;
+import tn.esprit.tpautoloc.domain.enums.StatutReservation;
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.data.domain.PageRequest;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -23,6 +30,7 @@ public class ReservationController {
 
     private final IReservationService reservationService;
     private final ReservationRequestValidator reservationRequestValidator;
+    private final IContratService contratService;
 
     @GetMapping
     public ResponseEntity<List<ReservationResponseDTO>> findAll() {
@@ -39,7 +47,6 @@ public class ReservationController {
             @Valid @RequestBody ReservationRequestDTO dto,
             BindingResult result) {
 
-        // Run custom cross-field validator (date coherence)
         reservationRequestValidator.validate(dto, result);
 
         if (result.hasErrors()) {
@@ -64,5 +71,37 @@ public class ReservationController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteById(@PathVariable Long id) {
         reservationService.deleteById(id);
+    }
+
+    // ---- Atelier 8 ----
+
+    @GetMapping("/statut")
+    public ResponseEntity<List<ReservationResponseDTO>> findByStatut(@RequestParam StatutReservation statut) {
+        return ResponseEntity.ok(reservationService.findByStatut(statut));
+    }
+
+    @GetMapping("/client/{clientId}")
+    public ResponseEntity<List<ReservationResponseDTO>> findByClient(@PathVariable Long clientId) {
+        return ResponseEntity.ok(reservationService.findByClient(clientId));
+    }
+
+    @GetMapping("/periode")
+    public ResponseEntity<List<ReservationResponseDTO>> findByPeriode(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate debut,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fin) {
+        return ResponseEntity.ok(reservationService.findByDateDebutBetween(debut, fin));
+    }
+
+    @GetMapping("/top-clients")
+    public ResponseEntity<List<TopClientDTO>> topClients(@RequestParam(defaultValue = "5") int limit) {
+        if (limit < 1) {
+            throw new IllegalArgumentException("limit doit être supérieur ou égal à 1");
+        }
+        return ResponseEntity.ok(reservationService.topClients(PageRequest.of(0, limit)));
+    }
+
+    @GetMapping({"/chiffre-affaires-agences", "/chiffreaffaires/agences"})
+    public ResponseEntity<List<ChiffreAffaireAgenceDTO>> chiffreAffaireParAgence() {
+        return ResponseEntity.ok(contratService.chiffreAffaireParAgence());
     }
 }
